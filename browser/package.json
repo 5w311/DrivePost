@@ -9,6 +9,6 @@
     "start": "node agent.js"
   },
   "dependencies": {
-    "ws": "^8.18.0"
+    "ws": "^8.23.1"
   }
 }

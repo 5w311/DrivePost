@@ -121,6 +121,7 @@ test("addresses that aren't out on the internet are known for what they are", ()
   const inside = [
     '127.0.0.1', '127.8.9.10', '0.0.0.0', '10.1.2.3', '172.16.0.1', '172.31.255.255', '192.168.70.70', '169.254.169.254', '100.64.0.1', '224.0.0.1', '255.255.255.255',
     '::', '::1', 'fe80::1', 'fd12:3456::1', 'fc00::1', 'ff02::1', '::ffff:127.0.0.1', '::ffff:c0a8:4646', '::192.168.1.1', '64:ff9b::a00:1', '2002:c0a8:101::1', '[::1]', 'fe80::1%eth0',
+    '64:ff9b:1::c0a8:101', '::ffff:0:7f00:1', '2001:0:4136:e378:8000:63bf:3fff:fdd2',
     'not an address', '', '999.1.1.1',
   ];
   for (const ip of inside) assert.equal(isPrivateAddress(ip), true, ip);

@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "qrcode": "^1.5.4",
-    "ws": "^8.18.0"
+    "ws": "^8.23.1"
   },
   "license": "MIT"
 }

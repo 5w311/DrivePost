@@ -154,6 +154,8 @@ for (const [address, bits] of [
   ['fec0::', 10],
   ['ff00::', 8],
   ['2001:db8::', 32],
+  ['2001::', 32], // Teredo: an IPv4 address tunnelled, and long out of use
+  ['64:ff9b:1::', 48], // a network's own translation to IPv4, which can lead to its inside
 ]) {
   inside.addSubnet(address, bits, 'ipv6');
 }
@@ -195,6 +197,7 @@ export function isPrivateAddress(address) {
   // An IPv4 address written as an IPv6 one, four ways.
   if (zero(0, 12)) return v4(12);
   if (zero(0, 10) && b[10] === 255 && b[11] === 255) return v4(12);
+  if (zero(0, 8) && b[8] === 255 && b[9] === 255 && b[10] === 0 && b[11] === 0) return v4(12); // ::ffff:0:a.b.c.d
   if (b[0] === 0 && b[1] === 0x64 && b[2] === 0xff && b[3] === 0x9b && zero(4, 12)) return v4(12);
   if (b[0] === 0x20 && b[1] === 0x02) return v4(2);
   return false;
