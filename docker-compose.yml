@@ -83,6 +83,11 @@ services:
     command: tunnel --no-autoupdate run
     environment:
       - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+      # cloudflared offers a post-quantum key agreement first and a classical
+      # one after it. "true" (from .env) takes the classical one away, so the
+      # tunnel connects post-quantum or not at all. Turn it on with
+      # scripts/tunnel-post-quantum.sh, which checks the tunnel came back.
+      - TUNNEL_POST_QUANTUM=${TUNNEL_POST_QUANTUM:-false}
     depends_on:
       - drivepost
 

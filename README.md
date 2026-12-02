@@ -446,6 +446,20 @@ DrivePost answers on a public address, so it is built to be left on one. This is
 - **The Send to Car link.** It has its key in it, so treat it as a password. **Setup & sharing** makes a new one, which stops the old one working.
 - **The alerts topic**, if you set one. An ntfy topic has no password: whoever knows its name can read what is sent to it, and post to it. The messages say what stopped working and nothing about what is played or where the server is, so the worst a stranger with the name could do is tell you something is wrong when it isn't. **Make one for me** in Admin gives a name nobody would guess. If it gets out, make another.
 - **The machine.** Keep its system updated, and its own sign-in (SSH) to keys or a good password.
+- **The tunnel's program.** `cloudflared` is fetched once, when the tunnel is first started, and stays at that version. Now and then: `docker compose --profile tunnel pull cloudflared && docker compose --profile tunnel up -d`.
+
+**Encryption, and what a quantum computer would change.** DrivePost holds no certificates or key pairs of its own. What it keeps secret is random tokens, a signing secret and salted passcode hashes, which a quantum computer doesn't undo. The app itself speaks plain http: the encryption is on the way to it, and each stretch has its own.
+
+| Stretch | Who agrees the key | Post-quantum (hybrid ML-KEM) |
+|---|---|---|
+| Car or phone to Cloudflare | The browser and Cloudflare | When the browser offers it: Chrome 131 and later, iOS 26 and later. In the car, **Stats** shows its Chrome version. |
+| Cloudflare to this machine | `cloudflared` | Offered first, by default. `./scripts/tunnel-post-quantum.sh on` makes the tunnel refuse anything else: it restarts the tunnel, waits for it to connect, and puts things back if it doesn't. Without a word after it, the script says how things stand. |
+| `cloudflared` to the app | Nobody: plain http, inside this machine | Not needed |
+| Your home network to port 8080 | Nobody: plain http | See port 8080, above |
+| The server fetching video (yt-dlp, ffmpeg) | Debian 12's libraries | No. What could be read is which videos were fetched. |
+| The server's other requests (alerts, the sponsor list), and pages in its browser | Node, Chromium | Offered by default |
+
+Certificates are classical on every stretch, as everywhere on the web today. That is about who is on the other end, not about reading a recording later.
 
 **What isn't covered.** Once yt-dlp or ffmpeg is fetching a video, a site that sends them on to another address isn't checked again at each hop, so a link from the internet can still make the server ask for something on your home network. It takes a signed-in device to send such a link, and nothing but a video comes back from it. DrivePost also trusts the people you give profiles to with what they play: a profile can open any site in the server's browser.
 
